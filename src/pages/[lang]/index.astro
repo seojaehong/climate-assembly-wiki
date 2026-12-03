@@ -18,6 +18,7 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import AgendaCard from '../../components/AgendaCard.astro';
+import { AGENDA_DRAFTS_PUBLIC } from '../../lib/agenda-visibility';
 import TrustBadge from '../../components/TrustBadge.astro';
 import TranslationFallbackBanner from '../../components/TranslationFallbackBanner.astro';
 import { SITE_LOCALE_CODES, STRUCTURAL_LOCALE_CODES, contentUiCopy, isSiteLocale } from '../../lib/site-locales';
@@ -125,8 +126,8 @@ const ldJson = JSON.stringify([
   title={isKo ? '홈' : 'Home'}
   lang={lang}
   description={isKo
-    ? '2026 기후시민회의 모더레이터 아카이브 — 220명 규모 시민참여단의 숙의 과정, En-ROADS 기후 시뮬레이터, 15개 의제 다국어 위키'
-    : "2026 Korea Climate Citizens' Assembly Archive — about 220 citizen participants, deliberation sessions, En-ROADS climate simulator, 15-agenda multilingual wiki"}
+    ? '2026 기후시민회의 모더레이터 아카이브 — 220명 규모 시민참여단의 숙의 과정, En-ROADS 기후 시뮬레이터, 다국어 자료실'
+    : "2026 Korea Climate Citizens' Assembly Archive — about 220 citizen participants, deliberation sessions, En-ROADS climate simulator, multilingual library"}
   ldJson={ldJson}
 >
 
@@ -227,6 +228,7 @@ const ldJson = JSON.stringify([
           >{isKo ? '6개월' : '6 Mo.'}</span>
           <span class="text-xs text-[var(--color-fg-muted)] mt-0.5">{isKo ? '숙의 기간' : 'Duration'}</span>
         </div>
+        {AGENDA_DRAFTS_PUBLIC && (
         <div class="flex flex-col">
           <span
             class="font-bold text-[var(--color-accent)]"
@@ -234,6 +236,7 @@ const ldJson = JSON.stringify([
           >15</span>
           <span class="text-xs text-[var(--color-fg-muted)] mt-0.5">{isKo ? '의제 수' : 'Agendas'}</span>
         </div>
+        )}
         {nextSession && daysUntil !== null && (
           <div class="flex flex-col">
             <span
@@ -393,8 +396,9 @@ const ldJson = JSON.stringify([
   </section>
 
   <!-- ================================================================
-       4. AGENDA GRID — 6개 핵심 의제
+       4. AGENDA GRID — 6개 핵심 의제 (2026-12-03 내림: agenda-visibility.ts)
        ================================================================ -->
+  {AGENDA_DRAFTS_PUBLIC && (
   <section
     aria-labelledby="agenda-heading"
     class="w-full"
@@ -471,6 +475,7 @@ const ldJson = JSON.stringify([
       )}
     </div>
   </section>
+  )}
 
   <!-- ================================================================
        5. TOOLS SHOWCASE — En-ROADS 강조

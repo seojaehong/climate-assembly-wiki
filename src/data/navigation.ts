@@ -13,6 +13,7 @@
  */
 
 import { isSiteLocale, type SiteLocale } from '../lib/site-locales';
+import { AGENDA_DRAFTS_PUBLIC } from '../lib/agenda-visibility';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -140,7 +141,8 @@ export const TOP_NAV_ITEMS: NavItem[] = [
 // Agenda section: items grouped by category per the sidebar structure in §3.5.
 // ---------------------------------------------------------------------------
 
-export const SIDEBAR_SECTIONS: SidebarSection[] = [
+// 2026-12-03: 초기 가안 의제 15건을 내리면서 사이드바 의제 목록도 함께 숨긴다 — src/lib/agenda-visibility.ts
+export const SIDEBAR_SECTIONS: SidebarSection[] = !AGENDA_DRAFTS_PUBLIC ? [] : [
   // ─── Section 1: Agenda ────────────────────────────────────────────────────
   // Categories: 감축1 / 감축2 / 적응 / 메타 (per Design §3.5)
   {

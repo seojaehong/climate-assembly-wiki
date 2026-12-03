@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import AgendaLayout from '../../../layouts/AgendaLayout.astro';
+import { AGENDA_DRAFTS_PUBLIC } from '../../../lib/agenda-visibility';
 import { SITE_LOCALE_CODES, STRUCTURAL_LOCALE_CODES, isSiteLocale } from '../../../lib/site-locales';
 
 // ---------------------------------------------------------------------------
@@ -40,6 +41,8 @@ interface EnTranslationFrontmatter {
 // getStaticPaths
 // ---------------------------------------------------------------------------
 export async function getStaticPaths() {
+  // 2026-12-03: 초기 가안 의제 페이지 내림 — src/lib/agenda-visibility.ts
+  if (!AGENDA_DRAFTS_PUBLIC) return [];
   const agendaEntries = await getCollection('agenda');
 
   return SITE_LOCALE_CODES.flatMap((lang) =>
