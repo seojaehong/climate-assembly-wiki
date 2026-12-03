@@ -1,3 +1,12 @@
+# ─────────────────────────────────────────────────────────────────────
+# 🔴 전면 404 (2026-12-03, 재홍님 지시 「사이트 배포 중지해주고 링크는 404 처리」)
+#    Cloudflare Pages 의 _redirects 는 **먼저 맞는 규칙이 이긴다.** 그래서 맨 위에 둔다.
+#    되돌리려면 **이 블록 네 줄만 지우면** 된다 — 아래 규칙은 하나도 건드리지 않았다.
+#    ⚠ 배포 자체를 멈추는 것은 Cloudflare 대시보드 설정이라 여기서 못 한다
+#       (Workers & Pages → climate-assembly-wiki → Settings → Builds & deployments).
+/*  /404.html  404
+# ─────────────────────────────────────────────────────────────────────
+
 # Root redirect already handled by src/pages/index.astro (meta refresh to /ko)
 # Add server-side 302 fallback in case JS/meta is blocked
 /  /ko  302
