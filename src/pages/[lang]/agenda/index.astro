@@ -6,6 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import AgendaCard from '../../../components/AgendaCard.astro';
 import TranslationFallbackBanner from '../../../components/TranslationFallbackBanner.astro';
 import { SITE_LOCALE_CODES, STRUCTURAL_LOCALE_CODES, isSiteLocale } from '../../../lib/site-locales';
+import { AGENDA_DRAFTS_PUBLIC } from '../../../lib/agenda-visibility';
 
 export async function getStaticPaths() {
   return SITE_LOCALE_CODES.map((lang) => ({ params: { lang } }));
@@ -52,19 +53,24 @@ const sorted = agendaEntries
   {isStructuralLocale && <TranslationFallbackBanner targetLang={lang} currentPath={Astro.url.pathname} />}
   <div class="agenda-library-page min-w-0 max-w-full overflow-hidden">
   <section class="mb-8 min-w-0">
+    {AGENDA_DRAFTS_PUBLIC && (
     <p class="text-sm font-semibold text-[var(--color-accent)] mb-2">
       {isKo ? '원천 기반 자료와 내부 해설을 분리합니다' : 'Source-backed records are separated from internal briefs'}
     </p>
+    )}
     <h1 class="text-2xl font-bold mb-3 text-gray-900 dark:text-gray-100">
       {isKo ? '의제 자료실' : 'Agenda Library'}
     </h1>
+    {AGENDA_DRAFTS_PUBLIC && (
     <p class="max-w-3xl break-words text-sm leading-6 text-[var(--color-fg-muted)]">
       {isKo
         ? '이 화면의 하단 15개 카드는 워크숍 운영을 위해 작성한 내부 해설 초안입니다. 공식 원천 DB처럼 보지 않고, 실제 근거 확인은 보호 KB export, 경기도 OCR, Supabase 원천 페이지에서 합니다.'
         : 'The 15 cards below are internal working brief drafts. Treat source-backed KB export, Gyeonggi OCR, and Supabase records as the evidence surfaces.'}
     </p>
+    )}
   </section>
 
+  {AGENDA_DRAFTS_PUBLIC && (
   <section class="mb-8 min-w-0 rounded-lg border border-amber-300/70 bg-amber-50/80 p-4 text-sm text-amber-950 dark:border-amber-500/50 dark:bg-amber-950/30 dark:text-amber-100">
     <div class="font-semibold mb-1">
       {isKo ? '주의: 기존 의제 카드는 공신력 있는 DB가 아닙니다' : 'Note: legacy agenda cards are not authoritative records'}
@@ -75,6 +81,7 @@ const sorted = agendaEntries
         : 'The previous agenda list is retained for navigation, but it is labeled as internal draft material and should be cross-checked against source-backed records.'}
     </p>
   </section>
+  )}
 
   <section class="mb-10 min-w-0" aria-labelledby="source-backed-heading">
     <div class="flex items-end justify-between gap-4 mb-4">
@@ -134,6 +141,7 @@ const sorted = agendaEntries
     </div>
   </section>
 
+  {AGENDA_DRAFTS_PUBLIC && (
   <section class="min-w-0" aria-labelledby="internal-drafts-heading">
     <div class="mb-4">
       <h2 id="internal-drafts-heading" class="text-lg font-bold text-[var(--color-fg)]">
@@ -161,6 +169,7 @@ const sorted = agendaEntries
     ))}
   </div>
   </section>
+  )}
   </div>
 </Base>
 
